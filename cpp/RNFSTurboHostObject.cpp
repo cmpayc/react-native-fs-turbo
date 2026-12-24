@@ -1067,7 +1067,9 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
         try {
           fs::remove_all(filePath.c_str());
         } catch (fs::filesystem_error& e) {
-          throw jsi::JSError(runtime, RNFSTurboLogger::sprintf("%s: %s", "unlink", e.what()));
+          if (checkExistence) {
+            throw jsi::JSError(runtime, RNFSTurboLogger::sprintf("%s: %s", "unlink", e.what()));
+          }
         }
         
         return jsi::Value::undefined();

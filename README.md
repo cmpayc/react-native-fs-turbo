@@ -715,6 +715,7 @@ const videoPath = await RNFSTurbo.copyAssetsVideoIOS(uri, destPath, true);
 
 Unlinks the item at `filepath`. If the item does not exist, an error will be thrown.
 Second parameter `checkExistence` is optional and checks the existence of a file or folder before deleting it (if the file or folder doesn't exist, an error is thrown). By default, `checkExistence = true` for backward compatibility with `react-native-fs`
+With `checkExistence = false` all file system errors are ignored, including a failed deletion (for example, a file in the read-only iOS app bundle)
 
 Also recursively deletes directories (works like Linux `rm -rf`).
 
