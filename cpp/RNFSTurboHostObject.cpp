@@ -1398,11 +1398,13 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
           });
         };
         
-        RNFSTurboErrorCallback errorCallback = [&runtime, errorFunc, this](int jobId, const char* errorMessage) -> void {
+        RNFSTurboErrorCallback errorCallback = [&runtime, errorFunc, this](int jobId, const char* errorCode, const char* errorMessage) -> void {
+          std::string code = errorCode != nullptr ? errorCode : "EUNSPECIFIED";
           std::string message = errorMessage != nullptr ? errorMessage : "Unknown error";
-          _jsInvoker->invokeAsync([&runtime, errorFunc, jobId, message = std::move(message)]() {
+          _jsInvoker->invokeAsync([&runtime, errorFunc, jobId, code = std::move(code), message = std::move(message)]() {
             jsi::Object result = jsi::Object(runtime);
             result.setProperty(runtime, "jobId", jsi::Value(jobId));
+            result.setProperty(runtime, "code", jsi::String::createFromUtf8(runtime, code));
             result.setProperty(runtime, "errorMessage", jsi::String::createFromUtf8(runtime, message));
             errorFunc->call(runtime, std::move(result));
           });
@@ -1469,6 +1471,7 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
         } catch (const char* errorMessage) {
           jsi::Object result = jsi::Object(runtime);
           result.setProperty(runtime, "jobId", jsi::Value(jobId));
+          result.setProperty(runtime, "code", jsi::String::createFromAscii(runtime, "EUNSPECIFIED"));
           result.setProperty(runtime, "errorMessage", jsi::String::createFromUtf8(runtime, errorMessage));
           errorFunc->call(runtime, std::move(result));
         }
@@ -1697,11 +1700,13 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
           });
         };
         
-        RNFSTurboErrorCallback errorCallback = [&runtime, errorFunc, this](int jobId, const char* errorMessage) -> void {
+        RNFSTurboErrorCallback errorCallback = [&runtime, errorFunc, this](int jobId, const char* errorCode, const char* errorMessage) -> void {
+          std::string code = errorCode != nullptr ? errorCode : "EUNSPECIFIED";
           std::string message = errorMessage != nullptr ? errorMessage : "Unknown error";
-          _jsInvoker->invokeAsync([&runtime, errorFunc, jobId, message = std::move(message)]() {
+          _jsInvoker->invokeAsync([&runtime, errorFunc, jobId, code = std::move(code), message = std::move(message)]() {
             jsi::Object result = jsi::Object(runtime);
             result.setProperty(runtime, "jobId", jsi::Value(jobId));
+            result.setProperty(runtime, "code", jsi::String::createFromUtf8(runtime, code));
             result.setProperty(runtime, "errorMessage", jsi::String::createFromUtf8(runtime, message));
             errorFunc->call(runtime, std::move(result));
           });
@@ -1748,6 +1753,7 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
         } catch (const char* errorMessage) {
           jsi::Object result = jsi::Object(runtime);
           result.setProperty(runtime, "jobId", jsi::Value(jobId));
+          result.setProperty(runtime, "code", jsi::String::createFromAscii(runtime, "EUNSPECIFIED"));
           result.setProperty(runtime, "errorMessage", jsi::String::createFromUtf8(runtime, errorMessage));
           errorFunc->call(runtime, std::move(result));
         }

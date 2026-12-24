@@ -48,7 +48,7 @@ public class RNFSTurboPlatformHelper {
 
   public static native void downloadCompleteCallback(int jobId, int statusCode, double bytesWritten);
 
-  public static native void downloadErrorCallback(int jobId, String error);
+  public static native void downloadErrorCallback(int jobId, String code, String error);
 
   public static native void downloadBeginCallback(int jobId, int statusCode, double contentLength, HashMap<String, String> headers);
 
@@ -56,7 +56,7 @@ public class RNFSTurboPlatformHelper {
 
   public static native void uploadCompleteCallback(int jobId, int statusCode, HashMap<String, String> headers, String body);
 
-  public static native void uploadErrorCallback(int jobId, String error);
+  public static native void uploadErrorCallback(int jobId, String code, String error);
 
   public static native void uploadBeginCallback(int jobId);
 
@@ -235,7 +235,7 @@ public class RNFSTurboPlatformHelper {
           if (res.exception == null) {
             downloadCompleteCallback(jobId, res.statusCode, (double)res.bytesWritten);
           } else {
-            downloadErrorCallback(jobId, errorMessage(res.exception));
+            downloadErrorCallback(jobId, errorCode(res.exception), errorMessage(res.exception));
           }
         }
       };
@@ -271,8 +271,12 @@ public class RNFSTurboPlatformHelper {
     } catch (Exception ex) {
       ex.printStackTrace();
       downloaders.remove(jobId);
-      downloadErrorCallback(jobId, errorMessage(ex));
+      downloadErrorCallback(jobId, errorCode(ex), errorMessage(ex));
     }
+  }
+
+  private static String errorCode(Exception ex) {
+    return ex instanceof FileNotFoundException ? "ENOENT" : "EUNSPECIFIED";
   }
 
   private static String errorMessage(Exception ex) {
@@ -315,7 +319,7 @@ public class RNFSTurboPlatformHelper {
           if (res.exception == null) {
             uploadCompleteCallback(jobId, res.statusCode, new HashMap<String, String>(res.headers), res.body);
           } else {
-            uploadErrorCallback(jobId, errorMessage(res.exception));
+            uploadErrorCallback(jobId, errorCode(res.exception), errorMessage(res.exception));
           }
           uploaders.remove(jobId);
         }
@@ -344,7 +348,7 @@ public class RNFSTurboPlatformHelper {
     } catch (Exception ex) {
       ex.printStackTrace();
       uploaders.remove(jobId);
-      uploadErrorCallback(jobId, errorMessage(ex));
+      uploadErrorCallback(jobId, errorCode(ex), errorMessage(ex));
     }
   }
 
