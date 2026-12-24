@@ -44,6 +44,7 @@ export type DownloadResult = {
 
 export type DownloadError = {
   jobId: number;
+  code: string; // `E<DOMAIN><code>` on iOS (e.g. `ENSURLERRORDOMAIN-1001`), `ENOENT` or `EUNSPECIFIED` on Android
   errorMessage: string;
 };
 
@@ -87,6 +88,7 @@ export type UploadResult = {
 
 export type UploadError = {
   jobId: number;
+  code: string; // `E<DOMAIN><code>` on iOS (e.g. `ENSURLERRORDOMAIN-1001`), `ENOENT` or `EUNSPECIFIED` on Android
   errorMessage: string;
 };
 

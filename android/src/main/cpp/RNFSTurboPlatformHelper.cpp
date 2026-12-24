@@ -160,16 +160,20 @@ JNIEXPORT void JNICALL Java_com_cmpayc_rnfsturbo_RNFSTurboPlatformHelper_downloa
   JNIEnv *env,
   jclass cls,
   int jobId,
+  jstring codeStr,
   jstring errorStr
 ) {
   std::lock_guard<std::mutex> lock(RNFSTurboPlatformHelper::callbacksMutex);
   std::map<int, DownloadCallbacks>::iterator it = RNFSTurboPlatformHelper::downloadCallbacks.find(jobId);
   if (it != RNFSTurboPlatformHelper::downloadCallbacks.end()) {
+    const char *code = env->GetStringUTFChars(codeStr, nullptr);
     const char *error = env->GetStringUTFChars(errorStr, nullptr);
-    RNFSTurboPlatformHelper::downloadCallbacks[jobId].errorCallback(jobId, error);
+    RNFSTurboPlatformHelper::downloadCallbacks[jobId].errorCallback(jobId, code, error);
     RNFSTurboPlatformHelper::downloadCallbacks.erase(it);
+    env->ReleaseStringUTFChars(codeStr, code);
     env->ReleaseStringUTFChars(errorStr, error);
   }
+  env->DeleteLocalRef(codeStr);
   env->DeleteLocalRef(errorStr);
 }
 
@@ -277,16 +281,20 @@ JNIEXPORT void JNICALL Java_com_cmpayc_rnfsturbo_RNFSTurboPlatformHelper_uploadE
   JNIEnv *env,
   jclass cls,
   int jobId,
+  jstring codeStr,
   jstring errorStr
 ) {
   std::lock_guard<std::mutex> lock(RNFSTurboPlatformHelper::callbacksMutex);
   std::map<int, UploadCallbacks>::iterator it = RNFSTurboPlatformHelper::uploadCallbacks.find(jobId);
   if (it != RNFSTurboPlatformHelper::uploadCallbacks.end()) {
+    const char *code = env->GetStringUTFChars(codeStr, nullptr);
     const char *error = env->GetStringUTFChars(errorStr, nullptr);
-    RNFSTurboPlatformHelper::uploadCallbacks[jobId].errorCallback(jobId, error);
+    RNFSTurboPlatformHelper::uploadCallbacks[jobId].errorCallback(jobId, code, error);
     RNFSTurboPlatformHelper::uploadCallbacks.erase(it);
+    env->ReleaseStringUTFChars(codeStr, code);
     env->ReleaseStringUTFChars(errorStr, error);
   }
+  env->DeleteLocalRef(codeStr);
   env->DeleteLocalRef(errorStr);
 }
 

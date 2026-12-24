@@ -844,6 +844,7 @@ If `errorCallback` is provided with `completeCallback` function it will be invok
 ```ts
 type DownloadError = {
   jobId: number;
+  code: string; // `E<DOMAIN><code>` on iOS (e.g. `ENSURLERRORDOMAIN-1001`), `ENOENT` or `EUNSPECIFIED` on Android
   errorMessage: string;
 };
 ```

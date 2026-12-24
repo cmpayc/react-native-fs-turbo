@@ -22,7 +22,7 @@ namespace cmpayc::rnfsturbo {
 
 typedef std::function<void (int jobId, int statusCode, double bytesWritten)> RNFSTurboCompleteDownloadCallback;
 
-typedef std::function<void (int jobId, const char* errorMessage)> RNFSTurboErrorCallback;
+typedef std::function<void (int jobId, const char* errorCode, const char* errorMessage)> RNFSTurboErrorCallback;
 
 typedef std::function<void (int jobId, int statusCode, double contentLength, std::map<std::string, std::string> headers)> RNFSTurboBeginDownloadCallback;
 

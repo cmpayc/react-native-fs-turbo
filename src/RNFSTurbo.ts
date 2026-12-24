@@ -359,7 +359,7 @@ class RNFSTurbo implements RNFSTurboInterface {
       });
     const tmpErrorFunc = (res: DownloadError) => {
       errorCallback?.(res);
-      rejectPromise?.(res);
+      rejectPromise?.(Object.assign(new Error(res.errorMessage), res));
     };
 
     const jobId: any = func(options, tmpCallbackFunc, tmpErrorFunc);
@@ -415,7 +415,7 @@ class RNFSTurbo implements RNFSTurboInterface {
       });
     const tmpErrorFunc = (res: UploadError) => {
       errorCallback?.(res);
-      rejectPromise?.(res);
+      rejectPromise?.(Object.assign(new Error(res.errorMessage), res));
     };
 
     const jobId: any = func(options, tmpCallbackFunc, tmpErrorFunc);

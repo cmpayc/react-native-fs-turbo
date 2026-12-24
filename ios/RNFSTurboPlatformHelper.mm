@@ -46,6 +46,10 @@ static std::string nsErrorToString(NSError *error, const char* fallback) {
   return description ? std::string([description UTF8String]) : std::string(fallback);
 }
 
+static NSString* nsErrorCode(NSError *error) {
+  return [NSString stringWithFormat:@"E%@%zd", error.domain.uppercaseString, error.code];
+}
+
 void RNFSTurboPlatformHelper::copyAssetsFileIOS(
   const char* imageUri,
   const char* destPath,
@@ -228,7 +232,7 @@ void RNFSTurboPlatformHelper::downloadFile(
       return;
     }
     callbackFired = YES;
-    errorCallback(jobId, [[error localizedDescription] UTF8String]);
+    errorCallback(jobId, [nsErrorCode(error) UTF8String], [[error localizedDescription] UTF8String]);
   };
 
   if (beginCallback.has_value()) {
@@ -372,7 +376,7 @@ void RNFSTurboPlatformHelper::uploadFiles(
 
   params.errorCallback = ^(NSError* error) {
     [RNFSTurboPlatformHelper::uploaders removeObjectForKey:[@(jobId) stringValue]];
-    errorCallback(jobId, [[error localizedDescription] UTF8String]);
+    errorCallback(jobId, [nsErrorCode(error) UTF8String], [[error localizedDescription] UTF8String]);
   };
 
   if (beginCallback.has_value()) {
