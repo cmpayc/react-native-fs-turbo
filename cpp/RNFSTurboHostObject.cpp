@@ -1285,9 +1285,9 @@ jsi::Value RNFSTurboHostObject::get(jsi::Runtime& runtime, const jsi::PropNameID
         std::shared_ptr<jsi::Function> beginCallbackFunc;
         std::shared_ptr<jsi::Function> progressCallbackFunc;
         std::shared_ptr<jsi::Function> resumableCallbackFunc;
-        int connectionTimeout{0};
-        int readTimeout{0};
-        int backgroundTimeout{0};
+        int connectionTimeout{5000};
+        int readTimeout{15000};
+        int backgroundTimeout{3600000};
         jsi::Value optionFromUrl = options.getProperty(runtime, "fromUrl");
         if (optionFromUrl.isString()) {
           fromUrl = optionFromUrl.asString(runtime).utf8(runtime);

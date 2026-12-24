@@ -91,7 +91,8 @@ public class RNFSTurboDownloader extends AsyncTask<RNFSTurboDownloadParams, long
         connection.disconnect();
 
         connection = (HttpURLConnection) new URL(redirectURL).openConnection();
-        connection.setConnectTimeout(5000);
+        connection.setConnectTimeout(param.connectionTimeout);
+        connection.setReadTimeout(param.readTimeout);
         connection.connect();
 
         statusCode = connection.getResponseCode();

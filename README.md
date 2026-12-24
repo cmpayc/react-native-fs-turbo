@@ -788,9 +788,9 @@ type DownloadFileOptions = {
   begin?: (res: DownloadBeginCallbackResult) => void; // Note: it is required when progress prop provided
   progress?: (res: DownloadProgressCallbackResult) => void;
   resumable?: () => void; // only supported on iOS yet
-  connectionTimeout?: number; // only supported on Android yet
-  readTimeout?: number; // supported on Android and iOS
-  backgroundTimeout?: number; // Maximum time (in milliseconds) to download an entire resource (iOS only, useful for timing out background downloads)
+  connectionTimeout?: number; // In milliseconds, 5000 by default (only supported on Android yet)
+  readTimeout?: number; // In milliseconds, 15000 by default (supported on Android and iOS)
+  backgroundTimeout?: number; // Maximum time (in milliseconds) to download an entire resource, 3600000 (1 hour) by default (iOS only, useful for timing out background downloads)
 };
 ```
 
